@@ -14,12 +14,13 @@ export const Route = createFileRoute("/agenda")({
       {
         name: "description",
         content:
-          "Próximos eventos e compromissos do Pb. Maurício Aguiar. Convide para o seu.",
+          "Acompanhe a agenda do Pb. Maurício Aguiar e fale pelo WhatsApp para convidá-lo para cultos, congressos e conferências.",
       },
       { property: "og:title", content: "Agenda — Pb. Maurício Aguiar" },
       {
         property: "og:description",
-        content: "Próximos eventos e compromissos do Pb. Maurício Aguiar.",
+        content:
+          "Próximos eventos do Pb. Maurício Aguiar e contato pelo WhatsApp para convites e ministrações.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

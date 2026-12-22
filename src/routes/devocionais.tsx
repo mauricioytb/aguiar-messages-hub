@@ -15,12 +15,13 @@ export const Route = createFileRoute("/devocionais")({
       {
         name: "description",
         content:
-          "Devocionais em vídeo do Pb. Maurício Aguiar disponíveis no YouTube.",
+          "Assista aos devocionais do Pb. Maurício Aguiar: mensagens curtas em vídeo para fortalecer a fé no dia a dia.",
       },
       { property: "og:title", content: "Devocionais — Pb. Maurício Aguiar" },
       {
         property: "og:description",
-        content: "Devocionais em vídeo do Pb. Maurício Aguiar no YouTube.",
+        content:
+          "Mensagens curtas em vídeo do Pb. Maurício Aguiar para fortalecer a fé no dia a dia. Assista no YouTube.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

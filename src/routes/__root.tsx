@@ -79,16 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pb. Maurício Aguiar" },
+      { title: "Pb. Maurício Aguiar — Site oficial" },
       {
         name: "description",
-        content: "Site oficial do pregador Maurício Aguiar — mensagens, ministério e convites.",
+        content:
+          "Site oficial do Pb. Maurício Aguiar: pregações e devocionais em vídeo, agenda de eventos e convites para ministrações.",
       },
       { name: "author", content: "Maurício Aguiar" },
-      { property: "og:title", content: "Pb. Maurício Aguiar" },
+      { property: "og:title", content: "Pb. Maurício Aguiar — Site oficial" },
       {
         property: "og:description",
-        content: "Mensagens que despertam a fé. Ministério do Pb. Maurício Aguiar.",
+        content:
+          "Pregações e devocionais em vídeo do Pb. Maurício Aguiar, além da agenda e dos canais oficiais do ministério.",
       },
       { property: "og:type", content: "website" },
       {
