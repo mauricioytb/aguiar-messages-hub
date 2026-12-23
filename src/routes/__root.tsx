@@ -81,6 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Pb. Maurício Aguiar — Site oficial" },
       {
+        name: "google-site-verification",
+        content: "-VHn2sE2HeJCSAH7Ii-nRoaLHCiryBdULOxM8v6-gRE",
+      },
+      {
         name: "description",
         content:
           "Site oficial do Pb. Maurício Aguiar: pregações e devocionais em vídeo, agenda de eventos e convites para ministrações.",
