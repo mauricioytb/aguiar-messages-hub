@@ -107,7 +107,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "twitter:image",
         content: "https://mauricioaguiar.lovable.app/mauricio-hero.jpg",
       },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     scripts: [
       {
@@ -116,12 +115,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Maurício Aguiar",
+          alternateName: "Pb. Maurício Aguiar",
           jobTitle: "Pregador",
-          url: "https://www.youtube.com/@MauricioAguiarcanal",
+          url: "https://mauricioaguiar.lovable.app/",
+          image: "https://mauricioaguiar.lovable.app/mauricio-hero.jpg",
+          nationality: "BR",
           sameAs: [
+            "https://www.youtube.com/@Pregacoesmauricioaguiar",
             "https://www.youtube.com/@MauricioAguiarcanal",
+            "https://www.youtube.com/@mauricioaguiaroficial",
             "https://instagram.com/mauricioaguiaroficial",
-            "https://tiktok.com/@mauricioaguiaroficial",
+            "https://tiktok.com/@mauricioaguiarcanal",
           ],
           description: "Pregador brasileiro dedicado a anunciar o evangelho com convicção e sensibilidade.",
         }),

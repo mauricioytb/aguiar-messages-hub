@@ -87,7 +87,7 @@ function Home() {
                 {site.titulo}
               </p>
               <h1 className="font-display text-5xl leading-[0.9] tracking-normal text-primary-foreground uppercase sm:text-6xl md:text-7xl">
-                Mauricio Aguiar
+                Maurício Aguiar
               </h1>
               <p className="mt-5 font-display text-xl tracking-normal text-primary-foreground/90 uppercase sm:text-2xl">
                 {site.tagline}
