@@ -23,7 +23,22 @@ export const Route = createFileRoute("/agenda")({
           "Próximos eventos do Pb. Maurício Aguiar e contato pelo WhatsApp para convites e ministrações.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://mauricioaguiar.lovable.app/agenda" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://mauricioaguiar.lovable.app/agenda" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Agenda — Pb. Maurício Aguiar",
+          url: "https://mauricioaguiar.lovable.app/agenda",
+          description: "Agenda do Pb. Maurício Aguiar e contato pelo WhatsApp para convites e ministrações.",
+          inLanguage: "pt-BR",
+        }),
+      },
     ],
   }),
   component: Agenda,
@@ -59,6 +74,7 @@ function Agenda() {
       <Header />
       <main className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <SectionHeading
+          as="h1"
           eyebrow="Agenda"
           title="Próximos eventos"
           description="Confira onde o Pb. Maurício Aguiar estará ministrando. Para convidar, fale pelo WhatsApp."

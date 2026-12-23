@@ -68,6 +68,7 @@ function Contato() {
       <Header />
       <main className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <SectionHeading
+          as="h1"
           eyebrow="Contato"
           title="Convites e agendas"
           description="Para convidar o Pb. Maurício Aguiar para cultos, congressos e conferências, entre em contato pelos canais abaixo."

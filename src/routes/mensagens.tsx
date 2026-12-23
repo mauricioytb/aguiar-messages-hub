@@ -12,15 +12,15 @@ export const Route = createFileRoute("/mensagens")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Mensagens — Pb. Maurício Aguiar" },
+      { title: "Pregações Evangélicas — Pb. Maurício Aguiar" },
       {
         name: "description",
-        content: "Pregações e mensagens em destaque do Pb. Maurício Aguiar.",
+        content: "Assista às pregações evangélicas do Pb. Maurício Aguiar no YouTube e encontre uma mensagem do catálogo para sua dúvida ou tema.",
       },
-      { property: "og:title", content: "Mensagens — Pb. Maurício Aguiar" },
+      { property: "og:title", content: "Pregações Evangélicas — Pb. Maurício Aguiar" },
       {
         property: "og:description",
-        content: "Assista e acompanhe as pregações do Pb. Maurício Aguiar.",
+        content: "Pregações em vídeo do Pb. Maurício Aguiar. Explore o catálogo e encontre uma mensagem para assistir no YouTube.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mauricioaguiar.lovable.app/mensagens" },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/mensagens")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Mensagens — Pb. Maurício Aguiar",
+          name: "Pregações Evangélicas — Pb. Maurício Aguiar",
           url: "https://mauricioaguiar.lovable.app/mensagens",
           description:
             "Pregações e mensagens em vídeo do Pb. Maurício Aguiar, ministradas em cultos, congressos e conferências.",
@@ -59,6 +59,7 @@ function Mensagens() {
       <Header />
       <main className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <SectionHeading
+          as="h1"
           eyebrow="Mensagens"
           title="Pregações"
           description="Uma seleção de mensagens ministradas em cultos, congressos e conferências."

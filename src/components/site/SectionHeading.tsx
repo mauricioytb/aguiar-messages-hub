@@ -2,10 +2,12 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  as?: "h1" | "h2";
 }) {
   return (
     <div className="max-w-2xl">
@@ -14,9 +16,9 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-display text-3xl leading-[0.95] tracking-tight text-foreground uppercase sm:text-4xl">
+      <Heading className="font-display text-3xl leading-[0.95] tracking-tight text-foreground uppercase sm:text-4xl">
         {title}
-      </h2>
+      </Heading>
       {description ? (
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">{description}</p>
       ) : null}

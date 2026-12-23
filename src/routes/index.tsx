@@ -17,13 +17,13 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Pb. Maurício Aguiar — Pregador" },
+      { title: "Maurício Aguiar — Pregações, Devocionais e Agenda" },
       {
         name: "description",
         content:
-          "Pregador brasileiro Maurício Aguiar. Acompanhe nas redes sociais — YouTube, Instagram e TikTok — e assista às mensagens em vídeo.",
+          "Site oficial do Pb. Maurício Aguiar. Assista às pregações e devocionais bíblicos no YouTube, confira a agenda e envie convites pelo WhatsApp.",
       },
-      { property: "og:title", content: "Pb. Maurício Aguiar — Pregador" },
+      { property: "og:title", content: "Maurício Aguiar — Pregações, Devocionais e Agenda" },
       {
         property: "og:description",
         content: "Um chamado. Uma mensagem. Uma missão. Siga o Pb. Maurício Aguiar nas redes sociais.",
@@ -77,6 +77,9 @@ function Home() {
             <img
               src="/mauricio-hero.jpg"
               alt="Pb. Maurício Aguiar pregando no púlpito"
+              fetchPriority="high"
+              width={1920}
+              height={1080}
               className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_30%] md:object-center"
             />
           </picture>
