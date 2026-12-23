@@ -1,12 +1,12 @@
 export const site = {
-  nome: "Mauricio Aguiar",
+  nome: "Maurício Aguiar",
   titulo: "Pb. Maurício Aguiar",
   tagline: "Um chamado. Uma mensagem. Uma missão.",
   whatsappNumero: "(81) 9505-3747",
   whatsappLink: "https://wa.me/5581995053747",
   youtube: "https://www.youtube.com/@MauricioAguiarcanal",
   instagram: "https://instagram.com/mauricioaguiaroficial",
-  tiktok: "https://tiktok.com/@mauricioaguiaroficial",
+  tiktok: "https://tiktok.com/@mauricioaguiarcanal",
   /** Formulário da campanha: ao responder, a pessoa recebe o link do grupo. */
   pesquisaLink: "https://mauricioaguiar.autoridade.digital/",
   /** Link de convite do grupo oficial no WhatsApp. */
@@ -22,7 +22,7 @@ export const heroImage = "/mauricio-hero.jpg";
 export const redes = [
   { id: "youtube", nome: "YouTube", handle: "@MauricioAguiarcanal", href: site.youtube },
   { id: "instagram", nome: "Instagram", handle: "@mauricioaguiaroficial", href: site.instagram },
-  { id: "tiktok", nome: "TikTok", handle: "@mauricioaguiaroficial", href: site.tiktok },
+  { id: "tiktok", nome: "TikTok", handle: "@mauricioaguiarcanal", href: site.tiktok },
 ] as const;
 
 /** Monta o link de um vídeo do YouTube a partir do seu ID. */

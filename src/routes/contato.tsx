@@ -59,7 +59,7 @@ export const Route = createFileRoute("/contato")({
 const canais = [
   { label: "WhatsApp", value: site.whatsappNumero, href: site.whatsappLink, Icon: MessageCircle },
   { label: "Instagram", value: "@mauricioaguiaroficial", href: site.instagram, Icon: Instagram },
-  { label: "TikTok", value: "@mauricioaguiaroficial", href: site.tiktok, Icon: Music2 },
+  { label: "TikTok", value: "@mauricioaguiarcanal", href: site.tiktok, Icon: Music2 },
 ];
 
 function Contato() {
