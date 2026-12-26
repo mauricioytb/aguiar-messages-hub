@@ -61,6 +61,7 @@ export const mensagens: Mensagem[] = [
   { id: "testemunho", titulo: "Testemunho", youtubeId: "iPci5gv09Oc" },
   { id: "uma-fonte-na-solidao", titulo: "Uma fonte na solidão", youtubeId: "s57V86Q4l_4" },
   { id: "nao-fuja-de-deus", titulo: "Não fuja de Deus", youtubeId: "fHtMSZG_GUs" },
+  { id: "tu-es-a-escolha-de-deus", titulo: "Tu és a escolha de Deus", youtubeId: "iKoBzZvV5o8" },
   { id: "deus-conhece-tua-estrutura", titulo: "Deus conhece tua estrutura", youtubeId: "TrzEigYAV_c" },
 ];
 
