@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 const links = [
   { to: "/", label: "Início" },
   { to: "/mensagens", label: "Mensagens" },
+  { to: "/pregacoes", label: "Pregações" },
   { to: "/devocionais", label: "Devocionais" },
   { to: "/agenda", label: "Agenda" },
   { to: "/contato", label: "Contato" },

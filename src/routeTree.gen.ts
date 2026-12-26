@@ -15,6 +15,8 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as MensagensRouteImport } from './routes/mensagens'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PregacoesIndexRouteImport } from './routes/pregacoes/index'
+import { Route as PregacoesSlugRouteImport } from './routes/pregacoes/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +48,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PregacoesIndexRoute = PregacoesIndexRouteImport.update({
+  id: '/pregacoes/',
+  path: '/pregacoes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PregacoesSlugRoute = PregacoesSlugRouteImport.update({
+  id: '/pregacoes/$slug',
+  path: '/pregacoes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +66,8 @@ export interface FileRoutesByFullPath {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/pregacoes/': typeof PregacoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +76,8 @@ export interface FileRoutesByTo {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/pregacoes': typeof PregacoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +87,8 @@ export interface FileRoutesById {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/pregacoes/': typeof PregacoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +99,8 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/pregacoes/$slug'
+    | '/pregacoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +109,8 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/pregacoes/$slug'
+    | '/pregacoes'
   id:
     | '__root__'
     | '/'
@@ -97,6 +119,8 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/pregacoes/$slug'
+    | '/pregacoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +130,8 @@ export interface RootRouteChildren {
   DevocionaisRoute: typeof DevocionaisRoute
   MensagensRoute: typeof MensagensRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  PregacoesSlugRoute: typeof PregacoesSlugRoute
+  PregacoesIndexRoute: typeof PregacoesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +178,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pregacoes/': {
+      id: '/pregacoes/'
+      path: '/pregacoes'
+      fullPath: '/pregacoes/'
+      preLoaderRoute: typeof PregacoesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pregacoes/$slug': {
+      id: '/pregacoes/$slug'
+      path: '/pregacoes/$slug'
+      fullPath: '/pregacoes/$slug'
+      preLoaderRoute: typeof PregacoesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +202,8 @@ const rootRouteChildren: RootRouteChildren = {
   DevocionaisRoute: DevocionaisRoute,
   MensagensRoute: MensagensRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  PregacoesSlugRoute: PregacoesSlugRoute,
+  PregacoesIndexRoute: PregacoesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

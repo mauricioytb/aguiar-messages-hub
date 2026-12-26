@@ -6,3 +6,6 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+
+# Gerado por scripts/gerar_pregacoes_ts.py no projeto mauricio-aguiar.
+src/data/pregacoes.ts
