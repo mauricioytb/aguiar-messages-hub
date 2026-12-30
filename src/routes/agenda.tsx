@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, Clock, MapPin } from "lucide-react";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { agenda, site } from "@/data/site";
+import { agenda, site, type EventoAgenda } from "@/data/site";
 
 export const Route = createFileRoute("/agenda")({
   staticData: { sitemap: true },
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/agenda")({
       {
         name: "description",
         content:
-          "Acompanhe a agenda do Pb. Maurício Aguiar e fale pelo WhatsApp para convidá-lo para cultos, congressos e conferências.",
+          "Acompanhe a agenda do Pb. Maurício Aguiar e fale pelo WhatsApp para convidá-lo para cultos, congressos, festividades e eventos.",
       },
       { property: "og:title", content: "Agenda — Pb. Maurício Aguiar" },
       {
@@ -35,7 +35,8 @@ export const Route = createFileRoute("/agenda")({
           "@type": "WebPage",
           name: "Agenda — Pb. Maurício Aguiar",
           url: "https://mauricioaguiar.lovable.app/agenda",
-          description: "Agenda do Pb. Maurício Aguiar e contato pelo WhatsApp para convites e ministrações.",
+          description:
+            "Agenda do Pb. Maurício Aguiar e contato pelo WhatsApp para convites e ministrações.",
           inLanguage: "pt-BR",
         }),
       },
@@ -44,27 +45,52 @@ export const Route = createFileRoute("/agenda")({
   component: Agenda,
 });
 
-type Evento = {
-  id: string;
-  data: string;
-  titulo: string;
-  local: string;
-  cidade: string;
+const eventos: EventoAgenda[] = agenda;
+
+const paraDate = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
 };
 
-const eventos: Evento[] = agenda;
+const formatarPeriodo = (evento: EventoAgenda) => {
+  const inicio = paraDate(evento.data);
+  const fim = evento.dataFim ? paraDate(evento.dataFim) : null;
 
-const formatarData = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  const data = new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
+  const dia = String(inicio.getDate()).padStart(2, "0");
+  const mes = inicio.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "");
+
+  if (!fim) {
+    return {
+      dia,
+      mes,
+      extenso: inicio.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      }),
+      periodo: false,
+    };
+  }
+
+  const diaFim = String(fim.getDate()).padStart(2, "0");
+  const mesmoMes = inicio.getMonth() === fim.getMonth();
+  const consecutivos = mesmoMes && fim.getDate() - inicio.getDate() === 1;
+  const mesPorExtenso = (data: Date) => data.toLocaleDateString("pt-BR", { month: "long" });
+
+  let extenso: string;
+  if (consecutivos) {
+    extenso = `${inicio.getDate()} e ${fim.getDate()} de ${mesPorExtenso(inicio)}`;
+  } else if (mesmoMes) {
+    extenso = `de ${inicio.getDate()} a ${fim.getDate()} de ${mesPorExtenso(inicio)}`;
+  } else {
+    extenso = `de ${inicio.getDate()} de ${mesPorExtenso(inicio)} a ${fim.getDate()} de ${mesPorExtenso(fim)}`;
+  }
+
   return {
-    dia: String(d ?? 1).padStart(2, "0"),
-    mes: data.toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""),
-    extenso: data.toLocaleDateString("pt-BR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    }),
+    dia: mesmoMes ? `${dia}-${diaFim}` : dia,
+    mes,
+    extenso,
+    periodo: true,
   };
 };
 
@@ -82,7 +108,7 @@ function Agenda() {
 
         <div className="mt-10 space-y-4">
           {eventos.map((e) => {
-            const { dia, mes, extenso } = formatarData(e.data);
+            const { dia, mes, extenso, periodo } = formatarPeriodo(e);
             return (
               <article
                 key={e.id}
@@ -90,7 +116,11 @@ function Agenda() {
               >
                 <div className="flex items-center gap-4 sm:w-56 sm:shrink-0">
                   <div className="flex h-16 w-16 flex-col items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                    <span className="font-display text-2xl leading-none">{dia}</span>
+                    <span
+                      className={`font-display leading-none ${periodo ? "text-lg" : "text-2xl"}`}
+                    >
+                      {dia}
+                    </span>
                     <span className="text-[11px] font-semibold uppercase tracking-widest">
                       {mes}
                     </span>
@@ -106,9 +136,18 @@ function Agenda() {
                     {e.titulo}
                   </h3>
                   <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <MapPin size={15} className="text-accent" />
-                    {e.local} — {e.cidade}
+                    <MapPin size={15} className="shrink-0 text-accent" />
+                    {e.local ? `${e.local} — ${e.cidade}` : e.cidade}
                   </p>
+                  {e.endereco ? (
+                    <p className="mt-1 pl-[21px] text-sm text-muted-foreground">{e.endereco}</p>
+                  ) : null}
+                  {e.hora ? (
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <Clock size={15} className="shrink-0 text-accent" />
+                      Início às {e.hora}
+                    </p>
+                  ) : null}
                 </div>
               </article>
             );
@@ -120,8 +159,8 @@ function Agenda() {
             Convide para o seu evento
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            Agendas abertas para cultos, congressos e conferências. Fale
-            diretamente pelo WhatsApp.
+            Agendas abertas para cultos, congressos, festividades e eventos. Consulte a
+            disponibilidade da sua data diretamente pelo WhatsApp.
           </p>
           <a
             href={site.whatsappLink}

@@ -2,8 +2,8 @@ export const site = {
   nome: "Maurício Aguiar",
   titulo: "Pb. Maurício Aguiar",
   tagline: "Um chamado. Uma mensagem. Uma missão.",
-  whatsappNumero: "(81) 9505-3747",
-  whatsappLink: "https://wa.me/5581995053747",
+  whatsappNumero: "(81) 97505-3747",
+  whatsappLink: "https://wa.me/5581975053747",
   youtube: "https://www.youtube.com/@MauricioAguiarcanal",
   instagram: "https://instagram.com/mauricioaguiaroficial",
   tiktok: "https://tiktok.com/@mauricioaguiarcanal",
@@ -122,66 +122,76 @@ export const devocionais: Devocional[] = [
 export type EventoAgenda = {
   id: string;
   data: string; // ISO yyyy-mm-dd
+  dataFim?: string; // ISO yyyy-mm-dd, quando o evento dura mais de um dia
   titulo: string;
-  local: string;
+  local?: string;
   cidade: string;
+  hora?: string;
+  endereco?: string;
 };
 
 export const agenda: EventoAgenda[] = [
   {
-    id: "evt-oct-1",
-    data: "2026-10-03",
-    titulo: "Paraná",
-    local: "Paraná",
-    cidade: "Paraná",
+    id: "evt-2027-01-07-sjp",
+    data: "2027-01-07",
+    titulo: "Janeiro Profético",
+    local: "Afonso Pena",
+    cidade: "São José dos Pinhais, PR",
   },
   {
-    id: "evt-oct-2",
-    data: "2026-10-10",
-    titulo: "Sergipe",
-    local: "Sergipe",
-    cidade: "Sergipe",
+    id: "evt-2027-01-09-joinville",
+    data: "2027-01-09",
+    titulo: "12 Dias de Clamor | Feat UMADJO",
+    local: "Templo Sede da IEADJO",
+    cidade: "Joinville, SC",
+    hora: "19h",
+    endereco: "Av. Getúlio Vargas, 463 — Bucarein",
   },
   {
-    id: "evt-oct-3",
-    data: "2026-10-15",
+    id: "evt-2027-01-11-araucaria",
+    data: "2027-01-11",
+    titulo: "Araucária",
+    cidade: "Araucária, PR",
+  },
+  {
+    id: "evt-2027-01-15-tamandare",
+    data: "2027-01-15",
+    titulo: "Sexta-feira Profética",
+    cidade: "Almirante Tamandaré, PR",
+  },
+  {
+    id: "evt-2027-01-18-sao-luis",
+    data: "2027-01-18",
+    dataFim: "2027-01-20",
+    titulo: "São Luís",
+    cidade: "São Luís, MA",
+  },
+  {
+    id: "evt-2027-01-23-alagoas",
+    data: "2027-01-23",
+    dataFim: "2027-01-24",
+    titulo: "Alagoas",
+    cidade: "Alagoas",
+  },
+  {
+    id: "evt-2027-01-27-curitiba",
+    data: "2027-01-27",
+    titulo: "Curitiba",
+    local: "Tingui",
+    cidade: "Curitiba, PR",
+  },
+  {
+    id: "evt-2027-01-31-sc",
+    data: "2027-01-31",
     titulo: "Santa Catarina",
-    local: "Santa Catarina",
     cidade: "Santa Catarina",
   },
   {
-    id: "evt-oct-4",
-    data: "2026-10-31",
-    titulo: "São Paulo",
-    local: "São Paulo",
-    cidade: "São Paulo",
-  },
-  {
-    id: "evt-nov-1",
-    data: "2026-11-07",
-    titulo: "Santa Catarina",
-    local: "Santa Catarina",
-    cidade: "Santa Catarina",
-  },
-  {
-    id: "evt-nov-2",
-    data: "2026-11-14",
-    titulo: "Foz do Iguaçu",
-    local: "Foz do Iguaçu",
-    cidade: "Foz do Iguaçu, PR",
-  },
-  {
-    id: "evt-nov-3",
-    data: "2026-11-21",
-    titulo: "Bahia",
-    local: "Bahia",
-    cidade: "Bahia",
-  },
-  {
-    id: "evt-nov-4",
-    data: "2026-11-27",
-    titulo: "Bahia",
-    local: "Bahia",
-    cidade: "Bahia",
+    id: "evt-2027-02-05-quixelo",
+    data: "2027-02-05",
+    dataFim: "2027-02-09",
+    titulo: "VI Retiro Espiritual — O Chamado Ainda Arde",
+    local: "Assembleia de Deus, Templo Central",
+    cidade: "Quixelô, CE",
   },
 ];
