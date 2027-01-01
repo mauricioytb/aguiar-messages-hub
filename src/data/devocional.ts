@@ -101,7 +101,7 @@ export const dias: Dia[] = [
     bloco: "",
     corpo: [
       [{ texto: "Trabalho numa empresa e, algumas vezes por ano, participo de entrevistas com candidatos a uma vaga. Avaliamos a formação, a experiência e as aptidões de cada um, procurando identificar quem melhor atende às necessidades da empresa." }],
-      [{ texto: "É interessante observar como a maioria dos candidatos chega preparada. Alguns já têm na ponta da língua a resposta para aquela velha pergunta sobre o seu maior defeito. E, convenhamos, se soubéssemos de antemão que seríamos entrevistados pelo presidente da empresa, provavelmente nos prepararíamos ainda mais." }],
+      [{ texto: "É interessante observar como os candidatos, em sua maioria, chegam preparados. Alguns já têm na ponta da língua a resposta para aquela velha pergunta sobre o seu maior defeito. E, convenhamos, se soubéssemos de antemão que seríamos entrevistados pelo presidente da empresa, provavelmente nos prepararíamos ainda mais." }],
       [{ texto: "Neemias teve a oportunidade de fazer um pedido ao homem mais poderoso do seu tempo. Havia cerca de quatro meses que recebera notícias da triste situação em que se encontrava Jerusalém. Desde então, vinha chorando, jejuando e orando a Deus." }],
       [{ texto: "Certo dia, enquanto Neemias servia vinho ao rei, o monarca percebeu a tristeza dele e, depois de ouvir o motivo, perguntou-lhe o que desejava." }],
       [{ texto: "Gosto de um pequeno detalhe que Neemias fez questão de registrar antes de contar o que respondeu ao rei. " }, { texto: "\"Então orei ao Deus dos céus\"", enfase: true }, { texto: " (NEEMIAS 2:4)." }],
