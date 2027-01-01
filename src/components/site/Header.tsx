@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 
 const links = [
   { to: "/", label: "Início" },
+  { to: "/palavra-de-cada-dia", label: "Palavra de Cada Dia" },
   { to: "/mensagens", label: "Mensagens" },
   { to: "/pregacoes", label: "Pregações" },
   { to: "/devocionais", label: "Devocionais" },
@@ -32,7 +33,7 @@ export function Header() {
           {site.nome}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -46,7 +47,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           {sociais.map(({ href, label, Icon, className }) => (
             <a
               key={label}
@@ -65,14 +66,14 @@ export function Header() {
           type="button"
           aria-label="Abrir menu"
           onClick={() => setOpen((v) => !v)}
-          className="text-foreground md:hidden"
+          className="text-foreground lg:hidden"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {open ? (
-        <nav className="border-t border-border/60 md:hidden">
+        <nav className="border-t border-border/60 lg:hidden">
           {links.map((l) => (
             <Link
               key={l.to}

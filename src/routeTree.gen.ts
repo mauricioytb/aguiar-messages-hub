@@ -15,6 +15,8 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as MensagensRouteImport } from './routes/mensagens'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PalavraDeCadaDiaIndexRouteImport } from './routes/palavra-de-cada-dia/index'
+import { Route as PalavraDeCadaDiaDataRouteImport } from './routes/palavra-de-cada-dia/$data'
 import { Route as PregacoesIndexRouteImport } from './routes/pregacoes/index'
 import { Route as PregacoesSlugRouteImport } from './routes/pregacoes/$slug'
 
@@ -48,6 +50,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PalavraDeCadaDiaIndexRoute = PalavraDeCadaDiaIndexRouteImport.update({
+  id: '/palavra-de-cada-dia/',
+  path: '/palavra-de-cada-dia/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PalavraDeCadaDiaDataRoute = PalavraDeCadaDiaDataRouteImport.update({
+  id: '/palavra-de-cada-dia/$data',
+  path: '/palavra-de-cada-dia/$data',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PregacoesIndexRoute = PregacoesIndexRouteImport.update({
   id: '/pregacoes/',
   path: '/pregacoes/',
@@ -66,7 +78,9 @@ export interface FileRoutesByFullPath {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/palavra-de-cada-dia/$data': typeof PalavraDeCadaDiaDataRoute
   '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/palavra-de-cada-dia/': typeof PalavraDeCadaDiaIndexRoute
   '/pregacoes/': typeof PregacoesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -76,7 +90,9 @@ export interface FileRoutesByTo {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/palavra-de-cada-dia/$data': typeof PalavraDeCadaDiaDataRoute
   '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/palavra-de-cada-dia': typeof PalavraDeCadaDiaIndexRoute
   '/pregacoes': typeof PregacoesIndexRoute
 }
 export interface FileRoutesById {
@@ -87,7 +103,9 @@ export interface FileRoutesById {
   '/devocionais': typeof DevocionaisRoute
   '/mensagens': typeof MensagensRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/palavra-de-cada-dia/$data': typeof PalavraDeCadaDiaDataRoute
   '/pregacoes/$slug': typeof PregacoesSlugRoute
+  '/palavra-de-cada-dia/': typeof PalavraDeCadaDiaIndexRoute
   '/pregacoes/': typeof PregacoesIndexRoute
 }
 export interface FileRouteTypes {
@@ -99,7 +117,9 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/palavra-de-cada-dia/$data'
     | '/pregacoes/$slug'
+    | '/palavra-de-cada-dia/'
     | '/pregacoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -109,7 +129,9 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/palavra-de-cada-dia/$data'
     | '/pregacoes/$slug'
+    | '/palavra-de-cada-dia'
     | '/pregacoes'
   id:
     | '__root__'
@@ -119,7 +141,9 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/mensagens'
     | '/sitemap.xml'
+    | '/palavra-de-cada-dia/$data'
     | '/pregacoes/$slug'
+    | '/palavra-de-cada-dia/'
     | '/pregacoes/'
   fileRoutesById: FileRoutesById
 }
@@ -130,7 +154,9 @@ export interface RootRouteChildren {
   DevocionaisRoute: typeof DevocionaisRoute
   MensagensRoute: typeof MensagensRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  PalavraDeCadaDiaDataRoute: typeof PalavraDeCadaDiaDataRoute
   PregacoesSlugRoute: typeof PregacoesSlugRoute
+  PalavraDeCadaDiaIndexRoute: typeof PalavraDeCadaDiaIndexRoute
   PregacoesIndexRoute: typeof PregacoesIndexRoute
 }
 
@@ -178,6 +204,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/palavra-de-cada-dia/': {
+      id: '/palavra-de-cada-dia/'
+      path: '/palavra-de-cada-dia'
+      fullPath: '/palavra-de-cada-dia/'
+      preLoaderRoute: typeof PalavraDeCadaDiaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/palavra-de-cada-dia/$data': {
+      id: '/palavra-de-cada-dia/$data'
+      path: '/palavra-de-cada-dia/$data'
+      fullPath: '/palavra-de-cada-dia/$data'
+      preLoaderRoute: typeof PalavraDeCadaDiaDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pregacoes/': {
       id: '/pregacoes/'
       path: '/pregacoes'
@@ -202,7 +242,9 @@ const rootRouteChildren: RootRouteChildren = {
   DevocionaisRoute: DevocionaisRoute,
   MensagensRoute: MensagensRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  PalavraDeCadaDiaDataRoute: PalavraDeCadaDiaDataRoute,
   PregacoesSlugRoute: PregacoesSlugRoute,
+  PalavraDeCadaDiaIndexRoute: PalavraDeCadaDiaIndexRoute,
   PregacoesIndexRoute: PregacoesIndexRoute,
 }
 export const routeTree = rootRouteImport
