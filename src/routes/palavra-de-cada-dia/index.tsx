@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { DiaCard } from "@/components/site/DiaCard";
+import { CalendarioPalavra } from "@/components/site/CalendarioPalavra";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Paragrafos } from "@/components/site/Paragrafos";
@@ -20,6 +21,8 @@ const DESCRICAO =
 
 export const Route = createFileRoute("/palavra-de-cada-dia/")({
   staticData: { sitemap: true },
+  validateSearch: (search: Record<string, unknown>): { mes?: string } =>
+    typeof search["mes"] === "string" ? { mes: search["mes"] } : {},
   // O dia de hoje sai do loader, e nao do componente, para o servidor e o
   // navegador renderizarem a mesma data.
   loader: () => ({ hoje: hojeNoBrasil() }),
@@ -64,6 +67,7 @@ export const Route = createFileRoute("/palavra-de-cada-dia/")({
 
 function PalavraDeCadaDia() {
   const { hoje } = Route.useLoaderData();
+  const { mes } = Route.useSearch();
   const destaque = diaDeHoje(hoje);
   const arquivo = dias.filter((d) => d.data !== destaque?.data);
 
@@ -115,6 +119,8 @@ function PalavraDeCadaDia() {
             </figure>
           </section>
         ) : null}
+
+        <CalendarioPalavra hoje={hoje} inicial={destaque?.data ?? hoje} mes={mes} />
 
         {arquivo.length > 0 ? (
           <section className="mt-16">
