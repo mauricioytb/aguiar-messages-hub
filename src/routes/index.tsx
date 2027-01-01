@@ -7,9 +7,11 @@ import { Footer } from "@/components/site/Footer";
 import { GrupoWhatsapp } from "@/components/site/GrupoWhatsapp";
 import { Header } from "@/components/site/Header";
 import { MensagemCard } from "@/components/site/MensagemCard";
+import { PalavraDeHoje } from "@/components/site/PalavraDeHoje";
 import { RedesSociais } from "@/components/site/RedesSociais";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
+import { hojeNoBrasil } from "@/data/devocional";
 import { site } from "@/data/site";
 import { mensagensQuery } from "@/lib/youtube-queries";
 
@@ -21,7 +23,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Site oficial do Pb. Maurício Aguiar. Assista às pregações e devocionais bíblicos no YouTube, confira a agenda e envie convites pelo WhatsApp.",
+          "Site oficial do Pb. Maurício Aguiar. Leia a Palavra de Cada Dia, a meditação diária com versículo e conselho, assista às pregações no YouTube e confira a agenda.",
       },
       { property: "og:title", content: "Maurício Aguiar — Pregações, Devocionais e Agenda" },
       {
@@ -57,12 +59,18 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(mensagensQuery),
+  // `hoje` sai do loader, e nao do componente, para o servidor e o navegador
+  // renderizarem a mesma data na chamada da leitura do dia.
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(mensagensQuery);
+    return { hoje: hojeNoBrasil() };
+  },
   component: Home,
 });
 
 function Home() {
   const { data: mensagens } = useSuspenseQuery(mensagensQuery);
+  const { hoje } = Route.useLoaderData();
 
   return (
     <div className="min-h-screen bg-background">
@@ -119,15 +127,26 @@ function Home() {
                   </a>
                 ))}
               </div>
-              <a
-                href="#mensagens"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-primary-foreground/90 uppercase transition-opacity hover:opacity-70"
-              >
-                Ver vídeos <ArrowRight size={16} />
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <a
+                  href="#palavra-de-hoje"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary-foreground px-6 py-3 text-sm font-semibold tracking-wide text-primary uppercase transition-opacity hover:opacity-90"
+                >
+                  Palavra de hoje <ArrowRight size={16} />
+                </a>
+                <a
+                  href="#mensagens"
+                  className="text-sm font-semibold tracking-[0.14em] text-primary-foreground/90 uppercase transition-opacity hover:opacity-70"
+                >
+                  Ver vídeos
+                </a>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* Leitura do dia */}
+        <PalavraDeHoje hoje={hoje} />
 
         {/* Vídeos / Mensagens */}
         <section id="mensagens" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 md:py-24">
