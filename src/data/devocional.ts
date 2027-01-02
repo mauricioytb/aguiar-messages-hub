@@ -92,6 +92,29 @@ export function diaPorData(data: string): Dia | undefined {
 /** Mais novo primeiro. */
 export const dias: Dia[] = [
   {
+    data: "2027-01-02",
+    titulo: "O milagre da renovação",
+    versiculo: "As misericórdias do Senhor são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; novas são cada manhã; grande é a tua fidelidade.",
+    referencia: "Lamentações 3:22-23",
+    leitura: "Lamentações 3:19-26; 2 Coríntios 4:16-18",
+    tema: ["renovação", "misericórdia", "força"],
+    bloco: "",
+    corpo: [
+      [{ texto: "Há algo interessante nos primeiros dias de um novo ano. As pessoas estão mais motivadas e até aquilo que parecia difícil de realizar no ano anterior passa a ser visto com outros olhos. É como se a vida tivesse recomeçado. Gosto de chamar essa experiência de milagre da renovação." }],
+      [{ texto: "O curioso é que, de um dia para o outro, poucas coisas realmente mudaram. As responsabilidades continuam praticamente as mesmas e os desafios do ano passado nos acompanharam até aqui. No entanto, existe em nós uma disposição renovada para enfrentá-los." }],
+      [{ texto: "Isso me faz pensar em uma verdade que, por vezes, deixamos passar despercebida na leitura das Escrituras." }],
+      [{ texto: "Em meio à destruição de Jerusalém, o escritor de Lamentações reconheceu que as misericórdias do Senhor são novas a cada manhã. Observe que o texto não diz a cada ano. Diz a cada manhã." }],
+      [{ texto: "Talvez um dos nossos erros seja tentar enfrentar os desafios de hoje com as forças que nos restaram de ontem. Carregamos o cansaço de dias anteriores, acumulamos preocupações e esquecemo-nos de recorrer àquele que pode nos renovar diariamente." }],
+      [{ texto: "Fico pensando em como seriam os nossos dias se, ao despertar, tivéssemos a mesma expectativa que temos ao começar um novo ano, mas com a consciência de que a nossa renovação não depende do calendário, e sim da fidelidade de Deus." }],
+      [{ texto: "Quantas manhãs começamos sem perceber que a misericórdia daquele dia já estava ali, pronta para nos sustentar?" }],
+    ],
+    conselho: [
+      [{ texto: "Antes de se ocupar com as responsabilidades de hoje, reserve um momento para pedir a Deus que renove as suas forças. Lembre-se: você não precisa enfrentar os desafios deste dia apenas com as forças que lhe restaram de ontem." }],
+    ],
+    acao: [],
+    oracao: [],
+  },
+  {
     data: "2027-01-01",
     titulo: "Planos",
     versiculo: "E o rei me disse: Que me pedes agora? Então orei ao Deus dos céus.",
