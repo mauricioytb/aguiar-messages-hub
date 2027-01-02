@@ -165,10 +165,10 @@ function Home() {
             ))}
           </div>
           <Link
-            to="/mensagens"
+            to="/pregacoes"
             className="mt-10 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-accent uppercase transition-opacity hover:opacity-80"
           >
-            Ver todas as mensagens <ArrowRight size={16} />
+            Ver todas as pregações <ArrowRight size={16} />
           </Link>
         </section>
 
