@@ -12,6 +12,7 @@ import { RedesSociais } from "@/components/site/RedesSociais";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 import { hojeNoBrasil } from "@/data/devocional";
+import { useViradaDoDia } from "@/hooks/use-virada-do-dia";
 import { site } from "@/data/site";
 import { mensagensQuery } from "@/lib/youtube-queries";
 
@@ -71,6 +72,9 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { data: mensagens } = useSuspenseQuery(mensagensQuery);
   const { hoje } = Route.useLoaderData();
+
+  // A aba pode estar aberta desde ontem: sem isto, a leitura nao vira.
+  useViradaDoDia(hoje);
 
   return (
     <div className="min-h-screen bg-background">
