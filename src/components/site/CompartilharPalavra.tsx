@@ -2,7 +2,16 @@ import { useEffect, useState } from "react";
 import { Check, Copy, Download, MessageCircle, Share2 } from "lucide-react";
 
 import type { Dia } from "@/data/devocional";
-import { arteDoDia, textoCompartilhavel, urlDoDia } from "@/lib/compartilhar";
+import {
+  arteDoDia,
+  TEMA_PADRAO,
+  TEMAS_ARTE,
+  textoCompartilhavel,
+  urlDoDia,
+  type FormatoArte,
+  type TemaArte,
+} from "@/lib/compartilhar";
+import { recolorir } from "@/lib/recolorir";
 
 /**
  * Bloco de compartilhamento da leitura do dia.
@@ -29,9 +38,40 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
   const [podeFolha, setPodeFolha] = useState(false);
   const [podeArquivo, setPodeArquivo] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  const [tema, setTema] = useState<TemaArte>(TEMA_PADRAO);
+  // A miniatura do tema padrao e o proprio arquivo; nas outras cores e um
+  // blob recolorido aqui. Enquanto ele nao fica pronto, o padrao segue na
+  // tela: trocar a cor nunca deixa um buraco no lugar da arte.
+  const [previa, setPrevia] = useState<string | null>(null);
 
   const texto = textoCompartilhavel(dia);
   const url = urlDoDia(dia.data);
+
+  useEffect(() => {
+    const padrao = arteDoDia(dia.data, "story");
+    if (tema === TEMA_PADRAO) {
+      setPrevia(null);
+      return;
+    }
+
+    let vivo = true;
+    let endereco: string | null = null;
+    recolorir(padrao, tema)
+      .then((blob) => {
+        if (!vivo) return;
+        endereco = URL.createObjectURL(blob);
+        setPrevia(endereco);
+      })
+      .catch(() => {
+        // Sem canvas ou sem rede: fica o cartaz preto, que sempre existe.
+        if (vivo) setPrevia(null);
+      });
+
+    return () => {
+      vivo = false;
+      if (endereco) URL.revokeObjectURL(endereco);
+    };
+  }, [dia.data, tema]);
 
   // A detecção fica em efeito, e não no corpo, para o HTML do servidor e o da
   // primeira pintura serem iguais: sem isso o React acusa divergência de
@@ -52,16 +92,13 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
   async function compartilhar() {
     try {
       if (podeArquivo) {
-        const resposta = await fetch(arteDoDia(dia.data, "story"));
-        if (resposta.ok) {
-          const blob = await resposta.blob();
-          const arquivo = new File([blob], `palavra-${dia.data}.png`, {
-            type: blob.type || "image/png",
-          });
-          if (navigator.canShare?.({ files: [arquivo] })) {
-            await navigator.share({ files: [arquivo], text: texto });
-            return;
-          }
+        const blob = await recolorir(arteDoDia(dia.data, "story"), tema);
+        const arquivo = new File([blob], `palavra-${dia.data}-${tema}.png`, {
+          type: blob.type || "image/png",
+        });
+        if (navigator.canShare?.({ files: [arquivo] })) {
+          await navigator.share({ files: [arquivo], text: texto });
+          return;
         }
       }
       await navigator.share({ title: dia.titulo, text: texto, url });
@@ -90,6 +127,19 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
     setTimeout(() => setCopiado(false), 2500);
   }
 
+  async function baixar(formato: FormatoArte) {
+    const blob = await recolorir(arteDoDia(dia.data, formato), tema);
+    const endereco = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = endereco;
+    link.download = `palavra-${dia.data}-${formato}-${tema}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // Revogar na hora cancela o download em alguns navegadores.
+    setTimeout(() => URL.revokeObjectURL(endereco), 60_000);
+  }
+
   const botao =
     "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90";
 
@@ -100,7 +150,7 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
     >
       <div className="grid gap-8 sm:grid-cols-[152px_minmax(0,1fr)] sm:items-start">
         <img
-          src={arteDoDia(dia.data, "story")}
+          src={previa ?? arteDoDia(dia.data, "story")}
           alt={`Arte da Palavra de Cada Dia: ${dia.titulo}`}
           width={1080}
           height={1920}
@@ -122,6 +172,38 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
             A arte do dia já está pronta, com o versículo e a referência. Poste no seu story, mande
             no grupo da sua igreja ou envie para alguém que precisa ler isto hoje.
           </p>
+
+          <fieldset className="mt-6">
+            <legend className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              Cor do fundo
+            </legend>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {TEMAS_ARTE.map((t) => {
+                const escolhido = t.id === tema;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTema(t.id)}
+                    aria-pressed={escolhido}
+                    title={t.nome}
+                    className={`flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-semibold transition-colors ${
+                      escolhido
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: t.amostra }}
+                      className={`size-5 rounded-full ${t.contorno ? "border border-border" : ""}`}
+                    />
+                    {t.nome}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
           <div className="mt-6 flex flex-wrap gap-3">
             {podeFolha ? (
@@ -168,20 +250,20 @@ export function CompartilharPalavra({ dia }: { dia: Dia }) {
             <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               Baixar a arte
             </p>
-            <a
-              href={arteDoDia(dia.data, "story")}
-              download={`palavra-${dia.data}-story.png`}
+            <button
+              type="button"
+              onClick={() => void baixar("story")}
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-opacity hover:opacity-70"
             >
               <Download size={15} aria-hidden="true" /> Story (9:16)
-            </a>
-            <a
-              href={arteDoDia(dia.data, "feed")}
-              download={`palavra-${dia.data}-feed.png`}
+            </button>
+            <button
+              type="button"
+              onClick={() => void baixar("feed")}
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-opacity hover:opacity-70"
             >
               <Download size={15} aria-hidden="true" /> Post (4:5)
-            </a>
+            </button>
           </div>
         </div>
       </div>
