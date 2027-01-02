@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
+import { CompartilharPalavra } from "@/components/site/CompartilharPalavra";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Paragrafos } from "@/components/site/Paragrafos";
+import { arteDoDia } from "@/lib/compartilhar";
 import {
   dataPorExtenso,
   dias,
@@ -39,6 +41,10 @@ export const Route = createFileRoute("/palavra-de-cada-dia/$data")({
     if (!loaderData) return {};
     const { dia } = loaderData;
     const url = `${BASE}/palavra-de-cada-dia/${dia.data}`;
+    // A previa de link e a arte do proprio dia, gerada junto com o texto.
+    // Sem ela, o link colado no WhatsApp vai sem imagem -- e e no WhatsApp
+    // que esse publico repassa as coisas.
+    const imagem = `${BASE}${arteDoDia(dia.data, "og")}`;
     const titulo = `${dia.titulo} | Palavra de Cada Dia — Pb. Maurício Aguiar`;
     const descricao = descricaoDe(dia);
 
@@ -50,8 +56,13 @@ export const Route = createFileRoute("/palavra-de-cada-dia/$data")({
         { property: "og:description", content: descricao },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
+        { property: "og:image", content: imagem },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: `${dia.titulo} — ${dia.referencia}` },
         { property: "article:published_time", content: dia.data },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: imagem },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -64,6 +75,7 @@ export const Route = createFileRoute("/palavra-de-cada-dia/$data")({
             description: descricao,
             datePublished: dia.data,
             url,
+            image: imagem,
             inLanguage: "pt-BR",
             isPartOf: {
               "@type": "CollectionPage",
@@ -197,6 +209,8 @@ function DiaDoDevocional() {
             </Link>
           </aside>
         </div>
+
+        <CompartilharPalavra dia={dia} />
 
         {maisNovo || maisAntigo ? (
           <nav className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6">

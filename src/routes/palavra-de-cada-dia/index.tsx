@@ -6,13 +6,8 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Paragrafos } from "@/components/site/Paragrafos";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import {
-  dataPorExtenso,
-  dias,
-  diaDaSemana,
-  diaDeHoje,
-  hojeNoBrasil,
-} from "@/data/devocional";
+import { arteDoDia } from "@/lib/compartilhar";
+import { dataPorExtenso, dias, diaDaSemana, diaDeHoje, hojeNoBrasil } from "@/data/devocional";
 
 const URL_PAGINA = "https://mauricioaguiar.lovable.app/palavra-de-cada-dia";
 
@@ -26,42 +21,59 @@ export const Route = createFileRoute("/palavra-de-cada-dia/")({
   // O dia de hoje sai do loader, e nao do componente, para o servidor e o
   // navegador renderizarem a mesma data.
   loader: () => ({ hoje: hojeNoBrasil() }),
-  head: () => ({
-    meta: [
-      { title: "Palavra de Cada Dia — Pb. Maurício Aguiar" },
-      { name: "description", content: DESCRICAO },
-      { property: "og:title", content: "Palavra de Cada Dia — Pb. Maurício Aguiar" },
-      { property: "og:description", content: DESCRICAO },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: URL_PAGINA },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: URL_PAGINA }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Palavra de Cada Dia — Pb. Maurício Aguiar",
-          url: URL_PAGINA,
-          description: DESCRICAO,
-          inLanguage: "pt-BR",
-          about: {
-            "@type": "Person",
-            name: "Maurício Aguiar",
-            url: "https://mauricioaguiar.lovable.app/",
-          },
-          hasPart: dias.map((d) => ({
-            "@type": "Article",
-            headline: d.titulo,
-            datePublished: d.data,
-            url: `${URL_PAGINA}/${d.data}`,
-          })),
-        }),
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    // A previa do indice e a arte da leitura corrente: assim o link da secao
+    // inteira chega com imagem, e com a imagem do dia em que foi colado.
+    const dia = loaderData ? diaDeHoje(loaderData.hoje) : undefined;
+    const imagem = dia
+      ? `https://mauricioaguiar.lovable.app${arteDoDia(dia.data, "og")}`
+      : undefined;
+
+    return {
+      meta: [
+        { title: "Palavra de Cada Dia — Pb. Maurício Aguiar" },
+        { name: "description", content: DESCRICAO },
+        { property: "og:title", content: "Palavra de Cada Dia — Pb. Maurício Aguiar" },
+        { property: "og:description", content: DESCRICAO },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: URL_PAGINA },
+        ...(imagem
+          ? [
+              { property: "og:image", content: imagem },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { name: "twitter:image", content: imagem },
+            ]
+          : []),
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: URL_PAGINA }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Palavra de Cada Dia — Pb. Maurício Aguiar",
+            url: URL_PAGINA,
+            description: DESCRICAO,
+            inLanguage: "pt-BR",
+            about: {
+              "@type": "Person",
+              name: "Maurício Aguiar",
+              url: "https://mauricioaguiar.lovable.app/",
+            },
+            hasPart: dias.map((d) => ({
+              "@type": "Article",
+              headline: d.titulo,
+              datePublished: d.data,
+              url: `${URL_PAGINA}/${d.data}`,
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: PalavraDeCadaDia,
 });
 
